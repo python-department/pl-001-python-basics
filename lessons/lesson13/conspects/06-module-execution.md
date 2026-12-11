@@ -175,4 +175,4 @@ configuration is missing
 ## Источники
 
 - [Python documentation. The Python Language Reference — The import system, Loading](https://docs.python.org/3/reference/import.html#loading).
-- [Python documentation. The Python Language Reference — Cached bytecode invalidation](https://docs.python.org/3/reference/import.html#cached-bytecode-invalidation)..
+- [Python documentation. The Python Language Reference — Cached bytecode invalidation](https://docs.python.org/3/reference/import.html#cached-bytecode-invalidation).
