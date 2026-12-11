@@ -298,6 +298,68 @@ import shop.orders.invoice
 
 ---
 
+## 6. Абсолютные и относительные импорты
+
+Импорт, в котором указано полное имя модуля, начиная с пакета верхнего уровня,
+называется **абсолютным**. Например, `from shop.prices import add_tax`.
+
+Внутри пакета доступна еще одна форма. **Относительный импорт** начинается с
+точки и отсчитывается от пакета, в котором находится текущий модуль. Одна точка
+обозначает этот пакет, две точки — его родительский пакет.
+
+Рассмотрим обе записи на пакете со следующей структурой:
+
+```text
+project/
+└── shop/
+    ├── __init__.py
+    ├── cart.py
+    ├── prices.py
+    └── orders/
+        ├── __init__.py
+        └── invoice.py
+```
+
+Модули `cart` и `prices` находятся в одном пакете `shop`, поэтому в `cart`
+достаточно одной точки:
+
+```python
+# shop/cart.py
+from .prices import add_tax
+```
+
+Эта инструкция импортирует ту же функцию, что и
+`from shop.prices import add_tax`.
+
+Модуль `invoice` находится в пакете `shop.orders`, а модуль `prices` — уровнем
+выше. Поэтому в `invoice` нужны две точки:
+
+```python
+# shop/orders/invoice.py
+from ..prices import add_tax
+```
+
+Относительный импорт записывается только в форме `from ... import`. Запись
+`import .prices` является синтаксической ошибкой.
+
+Относительный импорт работает только в модуле, для которого известен его пакет.
+При запуске файла напрямую модуль получает имя `__main__`, и пакет у него не
+определен:
+
+```console
+$ python shop/cart.py
+ImportError: attempted relative import with no known parent package
+```
+
+Поэтому модуль с относительными импортами импортируют из другого модуля или
+запускают командой `python -m` с полным именем: `python -m shop.cart`.
+
+PEP 8 рекомендует абсолютные импорты, так как из записи видно полное
+расположение модуля. Относительные импорты допустимы в пакетах со сложной
+структурой, где полные имена получаются длинными.
+
+---
+
 ## Вывод
 
 - Пакет является модулем, поэтому все сведения о модулях относятся и к нему.
@@ -307,6 +369,10 @@ import shop.orders.invoice
 - Импорт объектов в `__init__.py` отделяет интерфейс пакета от расположения
   кода в подмодулях.
 - Файл `__main__.py` делает пакет запускаемой программой.
+- Абсолютный импорт указывает полное имя модуля, а относительный отсчитывается
+  от пакета текущего модуля.
+- Относительный импорт не работает в файле, запущенном напрямую, так как пакет
+  такого модуля не определен.
 
 ---
 
@@ -316,3 +382,5 @@ import shop.orders.invoice
 - [Python documentation. The Python Language Reference — The import system, Packages](https://docs.python.org/3/reference/import.html#packages).
 - [Python documentation. __main__ — __main__.py in Python Packages](https://docs.python.org/3/library/__main__.html#main-py-in-python-packages).
 - [PEP 420 — Implicit Namespace Packages](https://peps.python.org/pep-0420/).
+- [Python documentation. The Python Language Reference — Package Relative Imports](https://docs.python.org/3/reference/import.html#package-relative-imports).
+- [PEP 8 — Style Guide for Python Code. Imports](https://peps.python.org/pep-0008/#imports).
