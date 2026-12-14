@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1145" width="1280" height="1145"
+     font-family="'Segoe UI', Arial, sans-serif">
+  <title>Блок-схема устного зачета</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0070C0"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1145" fill="#FFFFFF"/>
+
+  <text x="640" y="70" text-anchor="middle" font-size="38" font-weight="700" fill="#12305A">Как проходит зачет</text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#0070C0" stroke-width="3">
+    <!-- theoretical minimum -> retake -->
+    <path d="M920 168 H1038" marker-end="url(#arrow)"/>
+    <!-- theoretical minimum -> basic task -> choice -->
+    <path d="M640 213 V298" marker-end="url(#arrow)"/>
+    <path d="M640 414 V481" marker-end="url(#arrow)"/>
+    <!-- basic task: less than 2 -> end -->
+    <path d="M425 357 H128 V1039" marker-end="url(#arrow)"/>
+    <!-- choice -> theory question -->
+    <path d="M552 558 V608 H363 V844" marker-end="url(#arrow)"/>
+    <!-- choice -> hard task -->
+    <path d="M729 558 V608 H918 V644" marker-end="url(#arrow)"/>
+    <!-- hard task: less than 2 -> end -->
+    <path d="M1123 701 H1180 V1039" marker-end="url(#arrow)"/>
+    <!-- hard task: 2 or more -> one more question -->
+    <path d="M918 756 V845" marker-end="url(#arrow)"/>
+    <!-- one more question: yes / no -->
+    <path d="M710 891 H575" marker-end="url(#arrow)"/>
+    <path d="M918 935 V1039" marker-end="url(#arrow)"/>
+    <!-- theory question -> end -->
+    <path d="M363 936 V1039" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Exam parts -->
+  <g fill="#EAF3FC" stroke="#0070C0" stroke-width="2">
+    <rect x="360" y="123" width="560" height="90" rx="14"/>
+    <rect x="425" y="300" width="430" height="114" rx="14"/>
+    <rect x="713" y="646" width="410" height="110" rx="14"/>
+    <rect x="153" y="846" width="420" height="90" rx="14"/>
+  </g>
+
+  <!-- Student decisions -->
+  <g fill="#BFE4FF" stroke="#00558C" stroke-width="2">
+    <rect x="438" y="483" width="404" height="75" rx="14"/>
+    <rect x="710" y="847" width="415" height="88" rx="14"/>
+  </g>
+
+  <!-- Retake -->
+  <rect x="1040" y="134" width="200" height="68" rx="14" fill="#B3261E" fill-opacity="0.12" stroke="#B3261E" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- End -->
+  <rect x="69" y="1041" width="1142" height="80" rx="16" fill="#00558C"/>
+
+  <!-- Block titles -->
+  <g text-anchor="middle" font-size="24" font-weight="700" fill="#12305A">
+    <text x="640" y="162">Два вопроса из теоретического минимума</text>
+    <text x="640" y="336">Задача по программированию</text>
+    <text x="640" y="364">базового уровня</text>
+    <text x="918" y="680">Задача по программированию</text>
+    <text x="918" y="708">повышенной сложности</text>
+    <text x="363" y="884">Вопрос по углубленной теории</text>
+    <text x="640" y="529" fill="#00558C">Студент выбирает</text>
+    <text x="918" y="899" fill="#00558C">Ответить на вопрос по теории?</text>
+    <text x="1140" y="176" fill="#8A1C16">Пересдача</text>
+    <text x="640" y="1074" fill="#FFFFFF">Конец зачета</text>
+  </g>
+
+  <!-- Block details -->
+  <g text-anchor="middle" font-size="19" fill="#12305A">
+    <text x="640" y="194">По 1 баллу за каждый</text>
+    <text x="640" y="396">До 3 баллов</text>
+    <text x="918" y="740">До 3 баллов</text>
+    <text x="363" y="917">До 2 баллов</text>
+    <text x="640" y="1106" fill="#FFFFFF">Итог — сумма всех набранных баллов</text>
+  </g>
+
+  <!-- Branch labels -->
+  <g font-size="19" font-weight="700" fill="#12305A">
+    <text x="980" y="150" text-anchor="middle">0 баллов</text>
+    <text x="653" y="262">1–2 балла</text>
+    <text x="285" y="343" text-anchor="middle">Меньше 2 баллов</text>
+    <text x="653" y="454">2 балла и больше</text>
+    <text x="458" y="593" text-anchor="middle">Вопрос</text>
+    <text x="824" y="593" text-anchor="middle">Задача</text>
+    <text x="1188" y="662" text-anchor="middle">Меньше 2</text>
+    <text x="1188" y="686" text-anchor="middle">баллов</text>
+    <text x="924" y="801">2 балла и больше</text>
+    <text x="629" y="871" text-anchor="middle">Да</text>
+    <text x="958" y="993" text-anchor="middle">Нет</text>
+  </g>
+</svg>
